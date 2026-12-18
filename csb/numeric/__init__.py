@@ -79,8 +79,8 @@ def log_sum_exp(x, axis=0):
 
     @type x: Numpy array
     """
-    xmax = x.max(axis)
-    return log(exp(x - xmax).sum(axis)) + xmax
+    xmax = x.max(axis, keepdims=True)
+    return log(exp(x - xmax).sum(axis)) + numpy.squeeze(xmax, axis=axis)
 
 def log_sum_exp_accumulate(x, axis=0):
     """
@@ -88,7 +88,7 @@ def log_sum_exp_accumulate(x, axis=0):
 
     @type x: Numpy array
     """
-    xmax = x.max(axis)
+    xmax = x.max(axis, keepdims=True)
     return log(numpy.add.accumulate(exp(x - xmax), axis)) + xmax
 
 def radian2degree(x):
