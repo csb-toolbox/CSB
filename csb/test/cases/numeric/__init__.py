@@ -38,6 +38,16 @@ class TestMath(test.Case):
         self.assertEqual(dihedral_angle(a, b, c, a), 0.0)
         self.assertEqual(dihedral_angle(a, b, c, -d), -90.0)
 
+    def testLogSumExpAcrossColumns(self):
+        from csb.numeric import log_sum_exp, log_sum_exp_accumulate
+
+        x = np.array([[1., 2., 3.], [10., 11., 12.]])
+        for axis in (0, 1, -1):
+            np.testing.assert_allclose(log_sum_exp(x, axis),
+                                       np.logaddexp.reduce(x, axis=axis))
+            np.testing.assert_allclose(log_sum_exp_accumulate(x, axis),
+                                       np.logaddexp.accumulate(x, axis=axis))
+
     def testLog(self):
         from csb.numeric import log, LOG_MAX, LOG_MIN
         from numpy import log as ref_log
