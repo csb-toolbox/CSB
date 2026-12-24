@@ -455,9 +455,8 @@ def pad(x, s):
     """
     s = numpy.array(s) - 1
     y = numpy.zeros(numpy.array(x.shape) + s)
-    s /= 2
-    slices = [slice(s[i], -s[i]) for i in range(len(s))]
-    y[slices] = x
+    slices = [slice(d // 2, d // 2 + n) for d, n in zip(s, x.shape)]
+    y[tuple(slices)] = x
 
     return y
 
@@ -466,17 +465,15 @@ def trim(x, s):
     Remove additional layers.
     """
     s = numpy.array(s) - 1
-    s /= 2
+    slices = [slice(d // 2, n - (d - d // 2)) for d, n in zip(s, x.shape)]
 
-    slices = [slice(s[i], -s[i]) for i in range(len(s))]
-
-    return x[slices]
+    return x[tuple(slices)]
 
 def zerofill(x, s):
     
     y = numpy.zeros(s)
     slices = [slice(-x.shape[i], None) for i in range(len(s))]
-    y[slices] = x
+    y[tuple(slices)] = x
 
     return y
               
@@ -492,7 +489,7 @@ def convolve(x, f):
     y = fft.ifftn(fft.fftn(x) * fft.fftn(f, sx)).real
     slices = [slice(sf[i] - 1, sx[i]) for i in range(len(sf))]
 
-    return y[slices]
+    return y[tuple(slices)]
 
 def correlate(x, y):
 
@@ -516,7 +513,7 @@ def correlate(x, y):
         X = fft.fftn(x, sf)
         Y = fft.fftn(zerofill(y, sf), sf)
 
-    return fft.ifftn(X.conjugate() * Y)[slices].real
+    return fft.ifftn(X.conjugate() * Y)[tuple(slices)].real
 
 
 def gower_matrix(X):
