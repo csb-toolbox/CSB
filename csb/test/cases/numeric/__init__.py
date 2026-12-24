@@ -25,6 +25,19 @@ class MathRegressions(test.Case):
 @test.unit
 class TestMath(test.Case):
 
+    def testGridSlices(self):
+        from csb.numeric import pad, trim, zerofill, convolve, correlate
+
+        x = np.arange(6).reshape(2, 3)
+        for shape in [(3, 3), (1, 2)]:
+            padded = pad(x, shape)
+            self.assertEqual(padded.shape, tuple(np.array(x.shape) + shape - 1))
+            np.testing.assert_array_equal(trim(padded, shape), x)
+        np.testing.assert_array_equal(zerofill(x, (3, 4))[1:, 1:], x)
+        kernel = np.ones((2, 2))
+        np.testing.assert_allclose(convolve(x, kernel), [[8, 12]])
+        np.testing.assert_allclose(correlate(x, kernel), [[12, 8]])
+
     def testDihedralAngles(self):
         from csb.numeric import dihedral_angle
 
