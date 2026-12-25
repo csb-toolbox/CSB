@@ -209,8 +209,10 @@ def polar(x):
     
     (d,) = x.shape
     phi = numpy.zeros(d)
+    radius = x[-1]
     for i in reversed(range(1, d)):
-        phi[i - 1] = numpy.arctan2(x[i] / numpy.cos(phi[i]), x[i - 1])
+        phi[i - 1] = numpy.arctan2(radius, x[i - 1])
+        radius = numpy.hypot(radius, x[i - 1])
         
     return numpy.array([norm(x)] + phi[:-1].tolist())
 
