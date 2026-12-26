@@ -453,23 +453,15 @@ def pad(x, s):
     """
     Add layers of zeros around grid.
     """
-    s = numpy.array(s) - 1
-    y = numpy.zeros(numpy.array(x.shape) + s)
-    s /= 2
-    slices = [slice(s[i], -s[i]) for i in range(len(s))]
-    y[slices] = x
-
-    return y
+    widths = numpy.array(s) - 1
+    return numpy.pad(x, [(w // 2, w - w // 2) for w in widths])
 
 def trim(x, s):
     """
     Remove additional layers.
     """
-    s = numpy.array(s) - 1
-    s /= 2
-
-    slices = [slice(s[i], -s[i]) for i in range(len(s))]
-
+    widths = numpy.array(s) - 1
+    slices = tuple(slice(w // 2, -(w - w // 2) or None) for w in widths)
     return x[slices]
 
 def zerofill(x, s):
