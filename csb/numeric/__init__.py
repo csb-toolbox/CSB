@@ -152,7 +152,7 @@ def rotation_matrix(axis, angle):
 
     @rtype: (3,3) numpy.array
     """
-    axis = numpy.asfarray(axis) / norm(axis)
+    axis = numpy.asarray(axis, dtype=float) / norm(axis)
     assert axis.shape == (3,)
 
     c = math.cos(angle)
