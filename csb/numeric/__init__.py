@@ -403,10 +403,10 @@ def log_midpoint_rule_2d(log_f, x, y):
     
 def log_trapezoidal_2d(log_f, x=None, y=None):
     """
-    Compute the logarithm of the 1D integral of x, using trepezoidal approximation.
+    Compute the logarithm of a 2D integral by the trapezoidal rule.
     Assumes x and y is monotonically increasing.
     """
-    int_y = numpy.array([log_trapezoidal(log_f[i, :], y) for i in range(len(y))])
+    int_y = numpy.array([log_trapezoidal(row, y) for row in log_f])
     
     return log_trapezoidal(int_y, x)  
     
