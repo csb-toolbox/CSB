@@ -283,6 +283,7 @@ def dihedral_angle(a, b, c, d):
     @return: angle in [-180, 180]
     """
     
+    a, b, c, d = (numpy.asarray(point, dtype=float) for point in (a, b, c, d))
     v = b - c
     m = numpy.cross((a - b), v)
     m /= norm(m)
