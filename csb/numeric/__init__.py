@@ -437,17 +437,13 @@ def simpson_2d(f):
     @return: approximation of the definit integral
     """
 
-    n = int((f.shape[0] - 1) / 2)
-    i = 2 * numpy.arange(1, n + 1) - 1
-    j = 2 * numpy.arange(1, n)
+    def weights(size):
+        w = numpy.ones(size)
+        w[1:-1:2] = 4
+        w[2:-1:2] = 2
+        return w
 
-    I = f[0, 0] + f[-1, -1] + f[0, -1] + f[-1, 0]
-    I += 4 * (f[0, i].sum() + f[-1, i].sum() + f[0, j].sum() + f[-1, j].sum())
-    I += 4 * (f[i, 0].sum() + f[i, -1].sum() + f[j, 0].sum() + f[j, -1].sum())
-    I += 16 * f[i][:, i].sum() + 8 * (f[i][:, j].sum() + f[j][:, i].sum())
-    I += 4 * f[j][:, j].sum()
-
-    return I / 9.
+    return numpy.dot(weights(f.shape[0]), numpy.dot(f, weights(f.shape[1]))) / 9.
 
 def pad(x, s):
     """
