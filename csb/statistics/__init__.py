@@ -335,7 +335,7 @@ def running_average(x, w, axis=None):
     @param axis: axis along which mean is calculated
     """
     from numpy import array, mean
-    return array([mean(x[i:i + w], axis) for i in range(len(x) - w)])
+    return array([mean(x[i:i + w], axis) for i in range(len(x) - w + 1)])
 
 def weighted_median(x, w):
     r"""
