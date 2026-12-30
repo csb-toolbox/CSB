@@ -71,7 +71,7 @@ def kurtosis(x, axis=None):
     """
     from numpy import mean, std
 
-    m = x.mean(axis)
+    m = x.mean(axis=axis, keepdims=True)
     a = mean((x - m) ** 4, axis)
     s = std(x, axis)
 
@@ -86,8 +86,9 @@ def skewness(x, axis=None):
     """
     from numpy import mean, std
 
-    s = std(x)
-    return mean((x - x.mean()) ** 3, axis) / s ** 3
+    s = std(x, axis)
+    m = x.mean(axis=axis, keepdims=True)
+    return mean((x - m) ** 3, axis) / s ** 3
     
 def autocorrelation(x, n):
     """
